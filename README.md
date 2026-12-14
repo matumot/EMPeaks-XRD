@@ -6,7 +6,8 @@ EMPeaks-XRD (unofficial fork of EMPeaks)
 > It is not made, maintained or endorsed by the EMPeaks authors (AIST / Science Tokyo).
 > Please report problems of this fork here, not to the upstream repository.
 >
-> このリポジトリは EMPeaks の **非公式なフォーク** です。本家の作者・機関によるものではありません。
+> このリポジトリは [EMPeaks](https://github.com/yasunobu-ando/EMPeaks) の **非公式なフォーク** です。本家の作者・機関によるものではありません。
+> このフォークの不具合や質問は、本家ではなくこのリポジトリの Issues へお願いします。
 
 **Manual / マニュアル**
 
@@ -15,17 +16,95 @@ EMPeaks-XRD (unofficial fork of EMPeaks)
 | 日本語 | https://matumot.github.io/EMPeaks-XRD/ |
 | English | https://matumot.github.io/EMPeaks-XRD/en/ |
 
-What this fork adds:
+[English](#english) | [日本語](#日本語)
 
-* **`EMPeaks.XRD`**: constrained pseudo-Voigt fitting of XRD profiles (per-peak position / FWHM / Lorentzian-fraction bounds,
-  crystalline vs. amorphous peaks, crystallinity), and batch fitting of long series (depth scans, time series)
-  with warm starts and a guard against local minima.
-* Command `empeaks xrd {suggest, fit, series, example, demo}`.
-* Manual in Japanese and English (VitePress, links above).
-* Distribution name **`empeaks-xrd`**, version `<upstream version>+xrd.<n>` (e.g. `3.0.0+xrd.1`).
-  The import name is still `EMPeaks`, so do not install it together with the upstream `empeaks`.
+## English
 
-Everything below is the upstream README.
+### What this fork adds
+
+EMPeaks (peak fitting by the spectrum-adapted EM algorithm) plus an XRD extension, **`EMPeaks.XRD`**:
+
+* Pseudo-Voigt peaks with per-peak bounds on position, FWHM and Lorentzian fraction η, a linear background,
+  and crystalline / amorphous peaks, giving the **crystallinity** of each profile.
+* Batch fitting of long series (depth scans, time series): the mean profile is fitted first, each profile starts from
+  the previous result, and a guard refits from the reference when that is better, so that the fit does not jump between local minima.
+  Near-empty profiles are skipped. About 0.5 s per profile.
+* Command `empeaks xrd {suggest, fit, series, example, demo}`, and a Python API.
+* Everything in upstream EMPeaks 3.0.0 is included (Rust core, GUI `empeaks deck`).
+
+### Quick start
+
+1. Download the wheel for your OS from [Releases](https://github.com/matumot/EMPeaks-XRD/releases)
+   (`empeaks_xrd-<version>-cp311-abi3-<platform>.whl`, Python 3.11 or later).
+2. Install it with [uv](https://docs.astral.sh/uv/) in a new folder:
+
+```
+uv venv
+uv pip install empeaks_xrd-<version>-cp311-abi3-<platform>.whl
+```
+
+3. Try it with synthetic data:
+
+```
+uv run empeaks xrd demo
+uv run empeaks xrd example xrd-example
+uv run empeaks xrd fit xrd-example/profiles/synth_0001.txt --peaks xrd-example/peaks.csv --plot fit.png
+uv run empeaks xrd series "xrd-example/profiles/*.txt" --peaks xrd-example/peaks.csv -o results.csv --plot crystallinity.png
+```
+
+See the [manual](https://matumot.github.io/EMPeaks-XRD/en/) for peak tables, options and how it works.
+
+### Notes
+
+* Distribution name **`empeaks-xrd`**, version `<upstream version>+xrd.<n>` (e.g. `3.0.0+xrd.2`).
+  The import name is still `EMPeaks`, so do not install it together with the upstream `empeaks` in one environment.
+* License: BSD-3-Clause, as upstream. When you publish results, please cite the EMPeaks papers (see below and the manual).
+
+## 日本語
+
+### このフォークで足したもの
+
+EMPeaks（スペクトル適応 EM アルゴリズムによるピーク分離）に、XRD 拡張 **`EMPeaks.XRD`** を足しました。
+
+* ピークごとに位置・半値幅・ローレンツ成分の割合 η の範囲を決めた疑フォークト関数と一次関数の背景でフィットし、
+  結晶性ピークと非晶性ピークに分けて、プロファイルごとの **結晶化度** を求めます。
+* 深さ方向の走査や時間変化のような、たくさんのプロファイルをまとめてフィットします。平均プロファイルを基準にし、
+  ひとつ前の結果から始め、基準から始めたほうが良ければ置き換える「見張り」で、局所解による飛びを防ぎます。
+  強度がほとんどないプロファイルは飛ばします。1 本 0.5 秒ほどです。
+* コマンド `empeaks xrd {suggest, fit, series, example, demo}` と、Python から使う API。
+* 本家 EMPeaks 3.0.0 の機能（Rust の計算部分、GUI `empeaks deck`）はすべて入っています。
+
+### すぐ試す
+
+1. [Releases](https://github.com/matumot/EMPeaks-XRD/releases) から、自分の OS のホイールを取ってきます
+   （`empeaks_xrd-<版>-cp311-abi3-<OS>.whl`、Python 3.11 以上）。
+2. 新しいフォルダで、[uv](https://docs.astral.sh/uv/) を使って入れます。
+
+```
+uv venv
+uv pip install empeaks_xrd-<版>-cp311-abi3-<OS>.whl
+```
+
+3. 合成データで動かしてみます。
+
+```
+uv run empeaks xrd demo
+uv run empeaks xrd example xrd-example
+uv run empeaks xrd fit xrd-example/profiles/synth_0001.txt --peaks xrd-example/peaks.csv --plot fit.png
+uv run empeaks xrd series "xrd-example/profiles/*.txt" --peaks xrd-example/peaks.csv -o results.csv --plot crystallinity.png
+```
+
+ピーク表の作り方、オプション、計算のしくみは [マニュアル](https://matumot.github.io/EMPeaks-XRD/) を見てください。
+
+### 注意
+
+* 配布名は **`empeaks-xrd`**、版は `<本家の版>+xrd.<n>`（例：`3.0.0+xrd.2`）です。
+  読みこむ名前は本家と同じ `EMPeaks` なので、本家の `empeaks` と同じ環境には入れないでください。
+* ライセンスは本家と同じ BSD-3-Clause です。結果を発表するときは、EMPeaks の論文を引用してください（下の本家の README とマニュアルを参照）。
+
+---
+
+Everything below is the upstream README. / ここから下は本家の README です。
 
 ---
 
