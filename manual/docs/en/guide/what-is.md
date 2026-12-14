@@ -33,7 +33,7 @@ EMPeaks is a Python package for spectral peak separation using the **spectrum-ad
 | Computation | Spectrum-adapted EM | Spectrum-adapted EM, then refined by bounded least squares |
 | Batch processing | — | Continues each fit from the previous result, watches for local minima, skips low-intensity profiles |
 | Crystallinity | — | Yes |
-| Command | `empeaks deck` (GUI) | `empeaks xrd ...` |
+| Command | `empeaks deck` (GUI) | `empeaks xrd ...`, XRD screen in the GUI |
 
 ## Background of this project
 

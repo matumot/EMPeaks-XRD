@@ -29,6 +29,12 @@ def main():
     # Language selector (top of sidebar)
     init_language()
 
+    # EMPeaks-XRD fork: switch to the XRD crystallinity screen
+    from module.xrd_board import xrd_mode_selected, xrd_board
+    if xrd_mode_selected():
+        xrd_board()
+        return
+
     # Data Constructor: load data and select variables/range
     chart_db, x_variable = data_constructor()
 

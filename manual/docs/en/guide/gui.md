@@ -26,6 +26,31 @@ Use "Language" at the top left to switch between English and 日本語.
 5. **Fitting Dashboard**: Use checkboxes to show or hide the total model, each individual peak, and the background. The log-likelihood, RMSE, and processing time are also shown.
 6. **Export**: Download the fit result (JSON) and the plot data (CSV).
 
-::: info The XRD extension is not yet in the GUI
-The XRD extension (constraints by peak table, crystallinity, batch processing) is currently available from the command line (`empeaks xrd`) and from Python.
+## The XRD crystallinity screen
+
+Choose **XRD crystallinity** under "Analysis" in the left panel to switch to the XRD screen. It does the same calculation as the `empeaks xrd` command, on screen.
+
+### Left panel
+
+- **Profiles**: load any number of two-column files (2θ and intensity; TXT, DAT, XY or CSV), or one ZIP holding them. They are sorted by file name. Loading stops if a file has different 2θ points.
+- **Try with synthetic data (50 profiles)**: try the screen without your own data, on 50 synthetic polypropylene-like profiles.
+- **2θ min / max**: the range to fit.
+- **Weights**: `poisson` (weight by counting error) or `none`.
+
+### Four tabs
+
+1. **Data**: a map of the intensity of all profiles, and the mean profile. The blue band is the range to fit.
+2. **Peak table**: build the peak table ([7. Making a peak table](./peak-table)) on screen.
+   - "Suggest crystalline peaks from the mean profile" proposes crystalline peaks (amorphous rows are kept).
+   - "Add one amorphous peak" adds one broad peak.
+   - Edit the table directly. `kind` is `crystal` or `amorphous`. Setting min and max to the same value fixes the parameter.
+   - Load and download the table as CSV, in the same format as the command line.
+3. **Fit one profile**: fit the mean profile or one chosen profile, and show the crystallinity, Rwp, a plot of each component and the fitted peaks. Use this to check the peak table.
+4. **Fit all**: fit all profiles in order, the same way as [9. Fitting many profiles at once](./series).
+   - Options: fix the amorphous shape to the mean-profile fit, guard against local minima, skip weak profiles, fit only the first N.
+   - A progress bar runs; at the end you get a crystallinity plot, the largest step between neighbours and a results table.
+   - Download the results as CSV, and pick one profile to see its fit.
+
+::: tip Many profiles
+Fitting on screen is a little slower than the command. For more than a few hundred profiles, settle the peak table on screen, save it as CSV, and run the batch with `empeaks xrd series`.
 :::

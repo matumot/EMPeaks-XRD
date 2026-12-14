@@ -29,7 +29,8 @@ EMPeaks (peak fitting by the spectrum-adapted EM algorithm) plus an XRD extensio
 * Batch fitting of long series (depth scans, time series): the mean profile is fitted first, each profile starts from
   the previous result, and a guard refits from the reference when that is better, so that the fit does not jump between local minima.
   Near-empty profiles are skipped. About 0.5 s per profile.
-* Command `empeaks xrd {suggest, fit, series, example, demo}`, and a Python API.
+* Command `empeaks xrd {suggest, fit, series, example, demo}`, a Python API, and an XRD screen in the GUI
+  (`empeaks deck`, then choose "XRD crystallinity").
 * Everything in upstream EMPeaks 3.0.0 is included (Rust core, GUI `empeaks deck`).
 
 ### Quick start
@@ -71,7 +72,8 @@ EMPeaks（スペクトル適応 EM アルゴリズムによるピーク分離）
 * 深さ方向の走査や時間変化のような、たくさんのプロファイルをまとめてフィットします。平均プロファイルを基準にし、
   ひとつ前の結果から始め、基準から始めたほうが良ければ置き換える「見張り」で、局所解による飛びを防ぎます。
   強度がほとんどないプロファイルは飛ばします。1 本 0.5 秒ほどです。
-* コマンド `empeaks xrd {suggest, fit, series, example, demo}` と、Python から使う API。
+* コマンド `empeaks xrd {suggest, fit, series, example, demo}`、Python から使う API、GUI の XRD 画面
+  （`empeaks deck` で「XRD の結晶化度」を選ぶ）。
 * 本家 EMPeaks 3.0.0 の機能（Rust の計算部分、GUI `empeaks deck`）はすべて入っています。
 
 ### すぐ試す
