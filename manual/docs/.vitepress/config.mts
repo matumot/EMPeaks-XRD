@@ -1,17 +1,97 @@
-// EMPeaks-XRD（EMPeaks の非公式フォーク）マニュアル
+// EMPeaks-XRD（EMPeaks の非公式フォーク）マニュアル（日本語 / English）
 // 手元で見る: npm run dev → http://localhost:5173/
 // GitHub Pages では DOCS_BASE=/<repo>/ を渡してビルドする（.github/workflows/manual.yml）
-import { defineConfig } from 'vitepress'
+// 英語版は docs/en/ の下に、日本語版と同じファイル名で置く。
+import { defineConfig, type DefaultTheme } from 'vitepress'
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
 
 const base = process.env.DOCS_BASE ?? '/'
 const REPO = 'https://github.com/matumot/EMPeaks-XRD'
 
+function sidebarJa(): DefaultTheme.SidebarItem[] {
+  return [
+    {
+      text: 'はじめに',
+      items: [
+        { text: 'EMPeaks-XRD とは', link: '/guide/what-is' },
+        { text: '1. 準備（インストール）', link: '/guide/setup' },
+      ],
+    },
+    {
+      text: 'EMPeaks の基本',
+      items: [
+        { text: '2. ピーク分離の基本（Python）', link: '/guide/core-basics' },
+        { text: '3. ピークの形と背景のモデル', link: '/guide/core-models' },
+        { text: '4. フィットの方法を選ぶ', link: '/guide/core-methods' },
+        { text: '5. GUI（empeaks deck）', link: '/guide/gui' },
+      ],
+    },
+    {
+      text: 'XRD 拡張（EMPeaks.XRD）',
+      items: [
+        { text: '6. すぐ試す（合成データ）', link: '/guide/quickstart' },
+        { text: '7. ピーク表を作る', link: '/guide/peak-table' },
+        { text: '8. 1 本をフィットする', link: '/guide/fit-one' },
+        { text: '9. たくさんのプロファイルをまとめて', link: '/guide/series' },
+        { text: '10. Python から使う', link: '/guide/python' },
+        { text: '11. 計算のしくみ', link: '/guide/how-it-works' },
+        { text: '12. 出力の見方（CSV の列）', link: '/guide/output' },
+      ],
+    },
+    {
+      text: '困ったとき・そのほか',
+      items: [
+        { text: '13. 困ったとき', link: '/guide/troubleshooting' },
+        { text: '14. ライセンス・引用・データの扱い', link: '/guide/license' },
+        { text: '15. 開発する人へ', link: '/guide/development' },
+      ],
+    },
+  ]
+}
+
+function sidebarEn(): DefaultTheme.SidebarItem[] {
+  return [
+    {
+      text: 'Introduction',
+      items: [
+        { text: 'What is EMPeaks-XRD?', link: '/en/guide/what-is' },
+        { text: '1. Setup (installation)', link: '/en/guide/setup' },
+      ],
+    },
+    {
+      text: 'EMPeaks basics',
+      items: [
+        { text: '2. Peak separation basics (Python)', link: '/en/guide/core-basics' },
+        { text: '3. Peak shape and background models', link: '/en/guide/core-models' },
+        { text: '4. Choosing a fitting method', link: '/en/guide/core-methods' },
+        { text: '5. GUI (empeaks deck)', link: '/en/guide/gui' },
+      ],
+    },
+    {
+      text: 'XRD extension (EMPeaks.XRD)',
+      items: [
+        { text: '6. Quick start (synthetic data)', link: '/en/guide/quickstart' },
+        { text: '7. Making a peak table', link: '/en/guide/peak-table' },
+        { text: '8. Fitting one profile', link: '/en/guide/fit-one' },
+        { text: '9. Fitting many profiles at once', link: '/en/guide/series' },
+        { text: '10. Using it from Python', link: '/en/guide/python' },
+        { text: '11. How it works', link: '/en/guide/how-it-works' },
+        { text: '12. Reading the output (CSV columns)', link: '/en/guide/output' },
+      ],
+    },
+    {
+      text: 'Troubleshooting and more',
+      items: [
+        { text: '13. Troubleshooting', link: '/en/guide/troubleshooting' },
+        { text: '14. License, citation, and data handling', link: '/en/guide/license' },
+        { text: '15. For developers', link: '/en/guide/development' },
+      ],
+    },
+  ]
+}
+
 export default defineConfig({
   base,
-  lang: 'ja-JP',
-  title: 'EMPeaks-XRD（非公式）',
-  description: 'EMPeaks（スペクトル適応 EM によるピーク分離）に XRD 拡張を足した非公式フォークの日本語マニュアル',
   cleanUrls: true,
   lastUpdated: true,
   markdown: {
@@ -20,59 +100,64 @@ export default defineConfig({
       md.use(tabsMarkdownPlugin)
     },
   },
-  themeConfig: {
-    nav: [
-      { text: 'はじめに', link: '/guide/what-is' },
-      { text: 'EMPeaks の基本', link: '/guide/core-basics' },
-      { text: 'XRD', link: '/guide/quickstart' },
-      { text: 'リリース', link: `${REPO}/releases` },
-    ],
-    sidebar: [
-      {
-        text: 'はじめに',
-        items: [
-          { text: 'EMPeaks-XRD とは', link: '/guide/what-is' },
-          { text: '1. 準備（インストール）', link: '/guide/setup' },
+  locales: {
+    root: {
+      label: '日本語',
+      lang: 'ja-JP',
+      title: 'EMPeaks-XRD（非公式）',
+      description: 'EMPeaks（スペクトル適応 EM によるピーク分離）に XRD 拡張を足した非公式フォークのマニュアル',
+      themeConfig: {
+        nav: [
+          { text: 'はじめに', link: '/guide/what-is' },
+          { text: 'EMPeaks の基本', link: '/guide/core-basics' },
+          { text: 'XRD', link: '/guide/quickstart' },
+          { text: 'リリース', link: `${REPO}/releases` },
         ],
+        sidebar: sidebarJa(),
+        outline: { level: [2, 3], label: 'このページの内容' },
+        docFooter: { prev: '前のページ', next: '次のページ' },
+        lastUpdated: { text: '最終更新' },
+        langMenuLabel: '言語',
+        returnToTopLabel: 'ページの先頭へ',
+        sidebarMenuLabel: 'メニュー',
+        darkModeSwitchLabel: '表示',
+        footer: {
+          message:
+            'EMPeaks（© AIST, © Yasunobu Ando / Science Tokyo, BSD-3-Clause）の非公式なフォークです。本家の作者・機関によるものではありません。',
+        },
       },
-      {
-        text: 'EMPeaks の基本',
-        items: [
-          { text: '2. ピーク分離の基本（Python）', link: '/guide/core-basics' },
-          { text: '3. ピークの形と背景のモデル', link: '/guide/core-models' },
-          { text: '4. フィットの方法を選ぶ', link: '/guide/core-methods' },
-          { text: '5. GUI（empeaks deck）', link: '/guide/gui' },
-        ],
-      },
-      {
-        text: 'XRD 拡張（EMPeaks.XRD）',
-        items: [
-          { text: '6. すぐ試す（合成データ）', link: '/guide/quickstart' },
-          { text: '7. ピーク表を作る', link: '/guide/peak-table' },
-          { text: '8. 1 本をフィットする', link: '/guide/fit-one' },
-          { text: '9. たくさんのプロファイルをまとめて', link: '/guide/series' },
-          { text: '10. Python から使う', link: '/guide/python' },
-          { text: '11. 計算のしくみ', link: '/guide/how-it-works' },
-          { text: '12. 出力の見方（CSV の列）', link: '/guide/output' },
-        ],
-      },
-      {
-        text: '困ったとき・そのほか',
-        items: [
-          { text: '13. 困ったとき', link: '/guide/troubleshooting' },
-          { text: '14. ライセンス・引用・データの扱い', link: '/guide/license' },
-          { text: '15. 開発する人へ', link: '/guide/development' },
-        ],
-      },
-    ],
-    outline: { level: [2, 3], label: 'このページの内容' },
-    docFooter: { prev: '前のページ', next: '次のページ' },
-    lastUpdated: { text: '最終更新' },
-    search: { provider: 'local' },
-    socialLinks: [{ icon: 'github', link: REPO }],
-    footer: {
-      message:
-        'EMPeaks（© AIST, © Yasunobu Ando / Science Tokyo, BSD-3-Clause）の非公式なフォークです。本家の作者・機関によるものではありません。',
     },
+    en: {
+      label: 'English',
+      lang: 'en-US',
+      link: '/en/',
+      title: 'EMPeaks-XRD (unofficial)',
+      description: 'Manual of an unofficial fork of EMPeaks (peak fitting by spectrum-adapted EM) with an XRD extension',
+      themeConfig: {
+        nav: [
+          { text: 'Introduction', link: '/en/guide/what-is' },
+          { text: 'EMPeaks basics', link: '/en/guide/core-basics' },
+          { text: 'XRD', link: '/en/guide/quickstart' },
+          { text: 'Releases', link: `${REPO}/releases` },
+        ],
+        sidebar: sidebarEn(),
+        outline: { level: [2, 3], label: 'On this page' },
+        footer: {
+          message:
+            'An unofficial fork of EMPeaks (© AIST, © Yasunobu Ando / Science Tokyo, BSD-3-Clause). Not made or endorsed by the EMPeaks authors.',
+        },
+      },
+    },
+  },
+  themeConfig: {
+    search: {
+      provider: 'local',
+      options: {
+        locales: {
+          root: { translations: { button: { buttonText: '検索', buttonAriaLabel: '検索' } } },
+        },
+      },
+    },
+    socialLinks: [{ icon: 'github', link: REPO }],
   },
 })

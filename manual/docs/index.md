@@ -16,10 +16,16 @@ hero:
 features:
   - title: スペクトル適応 EM（EMPeaks 本体）
     details: 強度をカウントのヒストグラムとみなし、混合分布の最尤推定としてピークを分けます。初期値に強く、たくさんのスペクトルを速く処理できます。
+    link: /guide/core-basics
+    linkText: ピーク分離の基本へ
   - title: いろいろなピークと背景（EMPeaks 本体）
     details: ガウス、ローレンツ、疑フォークト、フォークト、Doniach–Šunjić、TSDC。背景は一様、一次関数、Ramp-Sum、B スプラインなど。GUI（empeaks deck）もあります。
+    link: /guide/core-models
+    linkText: モデルの一覧へ
   - title: XRD 拡張（このフォークで追加）
     details: ピークごとの拘束（位置 ±0.2°、幅、η）、結晶性と非晶性の区別、結晶化度、深さ方向の走査など、たくさんのプロファイルを 1 本 0.5 秒ほどでまとめて処理。
+    link: /guide/quickstart
+    linkText: XRD をすぐ試す
 ---
 
 ::: warning 非公式なフォークです

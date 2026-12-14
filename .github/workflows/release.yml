@@ -31,7 +31,8 @@ jobs:
         platform:
           - { name: linux-x86_64,     runner: ubuntu-latest,  target: x86_64,                  manylinux: 2_28 }
           - { name: macos-universal2, runner: macos-latest,   target: universal2-apple-darwin, manylinux: ''   }
-          - { name: windows-x64,      runner: windows-latest, target: x64,                     manylinux: ''   }
+          # windows-2022: the VS on windows-latest needs clang >= 22, which bindgen (xsf crate) lacks
+          - { name: windows-x64,      runner: windows-2022,   target: x64,                     manylinux: ''   }
     steps:
       - uses: actions/checkout@v5
       - uses: PyO3/maturin-action@v1
