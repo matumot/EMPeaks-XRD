@@ -8,13 +8,20 @@ EMPeaks-XRD (unofficial fork of EMPeaks)
 >
 > このリポジトリは EMPeaks の **非公式なフォーク** です。本家の作者・機関によるものではありません。
 
+**Manual / マニュアル**
+
+| | |
+|---|---|
+| 日本語 | https://matumot.github.io/EMPeaks-XRD/ |
+| English | https://matumot.github.io/EMPeaks-XRD/en/ |
+
 What this fork adds:
 
 * **`EMPeaks.XRD`**: constrained pseudo-Voigt fitting of XRD profiles (per-peak position / FWHM / Lorentzian-fraction bounds,
   crystalline vs. amorphous peaks, crystallinity), and batch fitting of long series (depth scans, time series)
   with warm starts and a guard against local minima.
 * Command `empeaks xrd {suggest, fit, series, example, demo}`.
-* Japanese manual (VitePress): https://matumot.github.io/EMPeaks-XRD/
+* Manual in Japanese and English (VitePress, links above).
 * Distribution name **`empeaks-xrd`**, version `<upstream version>+xrd.<n>` (e.g. `3.0.0+xrd.1`).
   The import name is still `EMPeaks`, so do not install it together with the upstream `empeaks`.
 
