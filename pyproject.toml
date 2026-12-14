@@ -3,10 +3,11 @@ requires = ["maturin>=1.7,<2.0"]
 build-backend = "maturin"
 
 [project]
-name = "empeaks"
-version = "3.0.0"
+name = "empeaks-xrd"
+version = "3.0.0+xrd.1"
 authors = [{name = "Yasunobu Ando", email = "yasunobu.ando@cls.iir.isct.ac.jp"}]
-description = "high-throughput spectrum peak modeling tools by using Spectrum adapted EM algorithms"
+maintainers = [{name = "matumot (XRD fork)"}]
+description = "EMPeaks with an XRD extension (unofficial fork of yasunobu-ando/EMPeaks): high-throughput spectrum peak modeling by Spectrum adapted EM algorithms"
 readme = "README.md"
 license = {text = "BSD-3-Clause"}
 classifiers = [

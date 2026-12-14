@@ -1,0 +1,11 @@
+:root {
+  --vp-c-brand-1: #1f6fb2;
+  --vp-c-brand-2: #2a82cc;
+  --vp-c-brand-3: #1f6fb2;
+}
+
+.vp-doc img {
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-divider);
+  background: #fff;
+}

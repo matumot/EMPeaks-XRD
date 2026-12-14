@@ -9,6 +9,12 @@ import os
 
 
 def main():
+    # XRD extension (EMPeaks.XRD): `empeaks xrd <subcommand> ...`
+    if len(sys.argv) > 1 and sys.argv[1] == "xrd":
+        from EMPeaks.XRD.cli import main as xrd_main
+        xrd_main(sys.argv[2:])
+        return
+
     parser = argparse.ArgumentParser(
         prog="empeaks",
         description="EMPeaks - スペクトルピークフィッティングツール",
@@ -21,6 +27,7 @@ def main():
         "--port", type=int, default=8501,
         help="ポート番号 (デフォルト: 8501)"
     )
+    subparsers.add_parser("xrd", help="XRD プロファイルのフィットと結晶化度（empeaks xrd --help）")
 
     args = parser.parse_args()
 

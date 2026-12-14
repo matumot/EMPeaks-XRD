@@ -44,3 +44,13 @@ test_*.py
 tmp_*.txt
 __marimo__/
 **/.ipynb_checkpoints/
+# --- XRD fork ---
+!tests/**/test_*.py
+# manual (VitePress)
+manual/node_modules/
+manual/docs/.vitepress/dist/
+manual/docs/.vitepress/cache/
+# measured data must not be committed (ask the data owner first)
+data/
+*.xlsx
+lscan_*.txt

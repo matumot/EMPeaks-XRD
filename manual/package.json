@@ -1,0 +1,14 @@
+{
+  "name": "empeaks-xrd-manual",
+  "private": true,
+  "scripts": {
+    "dev": "vitepress dev docs --port 5173",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "markdown-it-mathjax3": "^4.3.2",
+    "vitepress": "^1.5.0",
+    "vitepress-plugin-tabs": "^0.9.1"
+  }
+}
