@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "empeaks-xrd"
-version = "3.0.0+xrd.1"
+version = "3.0.0+xrd.2"
 authors = [{name = "Yasunobu Ando", email = "yasunobu.ando@cls.iir.isct.ac.jp"}]
 maintainers = [{name = "matumot (XRD fork)"}]
 description = "EMPeaks with an XRD extension (unofficial fork of yasunobu-ando/EMPeaks): high-throughput spectrum peak modeling by Spectrum adapted EM algorithms"
@@ -30,8 +30,12 @@ dependencies = [
     "watchdog>=6.0.0",
 ]
 
+# The fork installs `empeaks` as a console entry point (works on Windows too)
+# instead of the upstream data script wheel_data/scripts/empeaks.
+[project.scripts]
+empeaks = "cli.main:main"
+
 [tool.maturin]
 manifest-path = "EMPeaks/_rust_core/Cargo.toml"
 python-packages = ["EMPeaks", "cli", "gui"]
 features = ["pyo3/extension-module"]
-data = "wheel_data"
