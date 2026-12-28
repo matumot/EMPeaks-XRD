@@ -1,3 +1,8 @@
+---
+title: "License, citation, and data handling"
+description: "The EMPeaks-XRD license (BSD-3-Clause), its relation to upstream EMPeaks, how to cite it in publications, and data handling."
+---
+
 # 14. License, citation, and data handling
 
 ## License

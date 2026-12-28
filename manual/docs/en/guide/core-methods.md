@@ -1,3 +1,8 @@
+---
+title: "Choosing a peak fitting method: EM, deterministic annealing, least squares"
+description: "How to choose a fitting method in EMPeaks: the spectrum-adapted EM algorithm, random restarts, deterministic annealing to select the number of peaks, and least-squares refinement."
+---
+
 # 4. Choosing a fitting method
 
 Use the `method` argument of `fit(x, y, method=...)` to choose the fitting method.

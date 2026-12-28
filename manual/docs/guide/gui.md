@@ -1,3 +1,8 @@
+---
+title: "GUI でピークフィットと XRD の結晶化度解析（empeaks deck）"
+description: "ブラウザで操作する GUI「EMPeaks Deck」の使い方。スペクトルのピークフィットと、XRD の結晶化度の画面を、図を見ながら操作する手順を説明します。"
+---
+
 # 5. GUI（empeaks deck）
 
 EMPeaks には、ブラウザで操作する GUI（**EMPeaks Deck**、Streamlit 製）が付いています。データを読みこみ、モデルを選んで、図を見ながらフィットできます。

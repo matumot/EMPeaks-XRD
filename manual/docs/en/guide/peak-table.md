@@ -1,3 +1,8 @@
+---
+title: "Making an XRD peak table: crystalline and amorphous peaks"
+description: "How to write the peak table (CSV) for XRD peak fitting: position and width ranges, crystalline and amorphous peaks, automatic peak suggestions, and how to choose the amorphous peaks."
+---
+
 # 7. Making a peak table
 
 In the XRD extension, you give the peaks for the fit as a **peak table** (CSV). Each row is one peak. It holds the initial values and the ranges in which the values may move.

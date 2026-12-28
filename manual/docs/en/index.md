@@ -1,5 +1,7 @@
 ---
 layout: home
+title: "XRD crystallinity and peak fitting in Python"
+description: "Manual of EMPeaks-XRD, a Python package for XRD (X-ray diffraction) peak fitting and crystallinity calculation: pseudo-Voigt fitting, batch processing of many profiles, and a GUI. An unofficial fork of EMPeaks."
 
 hero:
   name: EMPeaks-XRD

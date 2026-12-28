@@ -1,3 +1,8 @@
+---
+title: "For developers: build and release"
+description: "The EMPeaks-XRD repository layout, building with Rust, releasing, merging upstream updates, and editing the manual."
+---
+
 # 15. For developers
 
 ## Repository layout

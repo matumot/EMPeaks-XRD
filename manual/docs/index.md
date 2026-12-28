@@ -1,5 +1,7 @@
 ---
 layout: home
+title: "XRD の結晶化度とピーク分離（Python）"
+description: "XRD（X線回折）プロファイルのピーク分離と結晶化度の計算を行う Python パッケージ EMPeaks-XRD の日本語マニュアル。疑フォークト関数によるフィッティング、多数のプロファイルの一括処理、GUI の使い方を説明します。EMPeaks の非公式フォークです。"
 
 hero:
   name: EMPeaks-XRD

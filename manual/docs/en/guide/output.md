@@ -1,3 +1,8 @@
+---
+title: "Reading the crystallinity output (CSV columns)"
+description: "Meaning of the CSV columns written by empeaks xrd series: crystallinity, crystalline and amorphous sums, reduced chi-square, and points to note."
+---
+
 # 12. Reading the output (CSV columns)
 
 In the CSV from `empeaks xrd series`, each row is one profile.

@@ -1,3 +1,8 @@
+---
+title: "Fitting one XRD profile"
+description: "How to fit one XRD profile with pseudo-Voigt peaks and get its crystallinity using the empeaks xrd fit command: data format, options, and how to read the plot and results."
+---
+
 # 8. Fitting one profile
 
 ```powershell

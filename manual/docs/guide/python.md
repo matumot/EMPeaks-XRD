@@ -1,3 +1,8 @@
+---
+title: "Python から XRD の結晶化度を求める"
+description: "EMPeaks.XRD の Python API の使い方。XRD プロファイルの読みこみ、ピークフィット、結晶化度の計算、多数のプロファイルの一括処理をコードの例で説明します。"
+---
+
 # 10. Python から使う
 
 コマンドでできることは、すべて Python からもできます。Jupyter で図を見ながら進めるときに便利です。

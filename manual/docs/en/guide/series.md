@@ -1,3 +1,8 @@
+---
+title: "Batch crystallinity from many XRD profiles"
+description: "How to fit many XRD profiles at once, such as depth scans and time series, and get the crystallinity of each with the empeaks xrd series command."
+---
+
 # 9. Fitting many profiles at once
 
 Fit many similar profiles in one run, such as a depth scan or a time series.
