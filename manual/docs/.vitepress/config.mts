@@ -12,7 +12,7 @@ const REPO = 'https://github.com/matumot/EMPeaks-XRD'
 const SITE = 'https://matumot.github.io/EMPeaks-XRD/'
 // 所有確認の「HTML タグ」の content="..." の中身。空なら出力しない
 const GOOGLE_SITE_VERIFICATION = 'iAPErEx2HcDuI_hPnufxLvxK5nht6gswZ4fiBBG3zaI' // Google Search Console
-const BING_SITE_VERIFICATION = '' // Bing Webmaster Tools（Google からインポートするなら不要）
+const BING_SITE_VERIFICATION = '7DC2497DC683DB3A8A43BCCAA0224EB9' // Bing Webmaster Tools（Google からインポートするなら不要）
 
 const verificationTags: HeadConfig[] = [
   ['google-site-verification', GOOGLE_SITE_VERIFICATION],
