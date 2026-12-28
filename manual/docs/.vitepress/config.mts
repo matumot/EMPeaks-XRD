@@ -11,7 +11,7 @@ const REPO = 'https://github.com/matumot/EMPeaks-XRD'
 // 検索エンジン向け。SITE は公開先の URL（最後の / も必要）
 const SITE = 'https://matumot.github.io/EMPeaks-XRD/'
 // 所有確認の「HTML タグ」の content="..." の中身。空なら出力しない
-const GOOGLE_SITE_VERIFICATION = '' // Google Search Console
+const GOOGLE_SITE_VERIFICATION = 'iAPErEx2HcDuI_hPnufxLvxK5nht6gswZ4fiBBG3zaI' // Google Search Console
 const BING_SITE_VERIFICATION = '' // Bing Webmaster Tools（Google からインポートするなら不要）
 
 const verificationTags: HeadConfig[] = [
