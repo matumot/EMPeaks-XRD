@@ -1,3 +1,8 @@
+---
+title: "EMPeaks-XRD とは：XRD の結晶化度を求める Python パッケージ"
+description: "EMPeaks-XRD は、スペクトル適応 EM によるピーク分離パッケージ EMPeaks に、XRD（X線回折）プロファイルから結晶化度を求める拡張を足した非公式フォークです。特徴と、本家との違いを説明します。"
+---
+
 # EMPeaks-XRD とは
 
 **EMPeaks-XRD** は、ピーク分離のパッケージ [EMPeaks](https://github.com/yasunobu-ando/EMPeaks) に、XRD プロファイルから **結晶化度** を求める拡張（`EMPeaks.XRD`）を足した **非公式なフォーク** です。

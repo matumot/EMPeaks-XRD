@@ -1,3 +1,8 @@
+---
+title: "インストール（Windows / macOS / Linux）"
+description: "EMPeaks-XRD を uv とホイールで Windows、macOS、Linux に入れる手順。Jupyter で使う方法、新しい版への更新、ソースからのインストールも説明します。"
+---
+
 # 1. 準備（インストール）
 
 このページでは、EMPeaks-XRD を手元の PC に入れて、コマンド `empeaks` が使えるようにします。所要時間は 5〜10 分ほどです。

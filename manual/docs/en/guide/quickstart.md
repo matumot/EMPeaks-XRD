@@ -1,3 +1,8 @@
+---
+title: "Quick start: XRD crystallinity with synthetic data"
+description: "Tutorial: create 50 synthetic XRD profiles that mimic polypropylene (alpha form), fit them all at once, and compare the crystallinity with the true values."
+---
+
 # 6. Quick start (synthetic data)
 
 Before using your own data, run through the whole process with the included **synthetic data**. This creates 50 profiles that mimic polypropylene (alpha form), fits them all at once, and compares the result with the true crystallinity.

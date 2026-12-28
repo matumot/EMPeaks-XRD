@@ -1,3 +1,8 @@
+---
+title: "結晶化度の出力の見方（CSV の列）"
+description: "empeaks xrd series が書き出す CSV の列の意味。結晶化度、結晶性と非晶性の和、換算 χ² などの見方と、気をつけることを説明します。"
+---
+
 # 12. 出力の見方（CSV の列）
 
 `empeaks xrd series` の CSV は、1 行が 1 プロファイルです。

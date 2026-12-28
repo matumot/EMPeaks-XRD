@@ -1,3 +1,8 @@
+---
+title: "Calculating XRD crystallinity from Python"
+description: "How to use the EMPeaks.XRD Python API: read XRD profiles, fit peaks, calculate crystallinity, and process many profiles, with code examples."
+---
+
 # 10. Using it from Python
 
 Everything the command can do is also available from Python. This is useful in Jupyter, where you can check plots as you go.

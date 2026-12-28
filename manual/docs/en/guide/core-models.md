@@ -1,3 +1,8 @@
+---
+title: "Peak and background models: Gaussian, Lorentzian, pseudo-Voigt, Voigt"
+description: "Peak shapes in EMPeaks (Gaussian, Lorentzian, pseudo-Voigt, Voigt, Doniach–Šunjić, TSDC) and background models (uniform, linear, Ramp-Sum, B-spline, and others)."
+---
+
 # 3. Peak shape and background models
 
 ## Peak shapes

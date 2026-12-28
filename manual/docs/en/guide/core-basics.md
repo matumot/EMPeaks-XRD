@@ -1,3 +1,8 @@
+---
+title: "Spectral peak fitting in Python: EMPeaks basics"
+description: "Basics of separating overlapping peaks, as in XPS spectra, with the Python package EMPeaks: a Gaussian mixture fitting example and how to read the results."
+---
+
 # 2. Peak separation basics (Python)
 
 This page explains the basics of the EMPeaks core with a synthetic spectrum. It assumes a spectrum with several overlapping peaks, as in XPS.

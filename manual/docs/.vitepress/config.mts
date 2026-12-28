@@ -2,11 +2,29 @@
 // 手元で見る: npm run dev → http://localhost:5173/
 // GitHub Pages では DOCS_BASE=/<repo>/ を渡してビルドする（.github/workflows/manual.yml）
 // 英語版は docs/en/ の下に、日本語版と同じファイル名で置く。
-import { defineConfig, type DefaultTheme } from 'vitepress'
+import { defineConfig, type DefaultTheme, type HeadConfig } from 'vitepress'
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
 
 const base = process.env.DOCS_BASE ?? '/'
 const REPO = 'https://github.com/matumot/EMPeaks-XRD'
+
+// 検索エンジン向け。SITE は公開先の URL（最後の / も必要）
+const SITE = 'https://matumot.github.io/EMPeaks-XRD/'
+// 所有確認の「HTML タグ」の content="..." の中身。空なら出力しない
+const GOOGLE_SITE_VERIFICATION = '' // Google Search Console
+const BING_SITE_VERIFICATION = '' // Bing Webmaster Tools（Google からインポートするなら不要）
+
+const verificationTags: HeadConfig[] = [
+  ['google-site-verification', GOOGLE_SITE_VERIFICATION],
+  ['msvalidate.01', BING_SITE_VERIFICATION],
+]
+  .filter(([, content]) => content)
+  .map(([name, content]) => ['meta', { name, content }])
+
+/** 'guide/setup.md' → 'https://.../guide/setup'、'en/index.md' → 'https://.../en/' */
+function pageUrl(relativePath: string): string {
+  return SITE + relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+}
 
 function sidebarJa(): DefaultTheme.SidebarItem[] {
   return [
@@ -94,6 +112,20 @@ export default defineConfig({
   base,
   cleanUrls: true,
   lastUpdated: true,
+  head: verificationTags,
+  sitemap: { hostname: SITE },
+  // 正規の URL と、日本語版・英語版の対応（同じファイル名で対になっている）を示す
+  transformHead({ pageData }) {
+    if (pageData.isNotFound) return []
+    const ja = pageData.relativePath.replace(/^en\//, '')
+    const link = (attrs: Record<string, string>): HeadConfig => ['link', attrs]
+    return [
+      link({ rel: 'canonical', href: pageUrl(pageData.relativePath) }),
+      link({ rel: 'alternate', hreflang: 'ja', href: pageUrl(ja) }),
+      link({ rel: 'alternate', hreflang: 'en', href: pageUrl(`en/${ja}`) }),
+      link({ rel: 'alternate', hreflang: 'x-default', href: pageUrl(`en/${ja}`) }),
+    ]
+  },
   markdown: {
     math: true,
     config(md) {

@@ -1,3 +1,8 @@
+---
+title: "Installation (Windows / macOS / Linux)"
+description: "How to install EMPeaks-XRD from a wheel with uv on Windows, macOS, and Linux, use it in Jupyter, update it, and install it from source."
+---
+
 # 1. Setup (installation)
 
 This page shows how to install EMPeaks-XRD on your PC so that the `empeaks` command works. It takes about 5–10 minutes.

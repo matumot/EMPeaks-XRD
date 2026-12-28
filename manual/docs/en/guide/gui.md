@@ -1,3 +1,8 @@
+---
+title: "GUI for peak fitting and XRD crystallinity (empeaks deck)"
+description: "How to use EMPeaks Deck, a browser-based GUI for spectral peak fitting, including the XRD crystallinity screen."
+---
+
 # 5. GUI (empeaks deck)
 
 EMPeaks comes with a browser-based GUI (**EMPeaks Deck**, built with Streamlit). You can load data, choose a model, and fit while viewing the plots.

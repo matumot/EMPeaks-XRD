@@ -1,3 +1,8 @@
+---
+title: "What is EMPeaks-XRD? XRD crystallinity in Python"
+description: "EMPeaks-XRD is an unofficial fork of EMPeaks, the spectrum-adapted EM peak fitting package, with an extension that calculates crystallinity from XRD (X-ray diffraction) profiles. Features and differences from upstream."
+---
+
 # What is EMPeaks-XRD?
 
 **EMPeaks-XRD** is an **unofficial fork** of the peak separation package [EMPeaks](https://github.com/yasunobu-ando/EMPeaks). It adds an extension (`EMPeaks.XRD`) that finds the **crystallinity** from XRD profiles.

@@ -1,3 +1,8 @@
+---
+title: "How XRD crystallinity is calculated: pseudo-Voigt fitting and EM"
+description: "The method behind EMPeaks-XRD: a model of pseudo-Voigt peaks and a linear background, a two-stage fit with spectrum-adapted EM and bounded least squares, and the definition of crystallinity."
+---
+
 # 11. How it works
 
 ## Model

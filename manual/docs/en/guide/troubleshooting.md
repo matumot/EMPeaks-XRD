@@ -1,3 +1,8 @@
+---
+title: "Troubleshooting installation and fitting"
+description: "Solutions for common EMPeaks-XRD problems: command not found, conflict with upstream, peaks left in the residual, parameters stuck at their bounds, and jumps in crystallinity."
+---
+
 # 13. Troubleshooting
 
 ## `empeaks` is not found
