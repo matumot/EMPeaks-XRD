@@ -26,6 +26,41 @@ function pageUrl(relativePath: string): string {
   return SITE + relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
 }
 
+// SNS などで共有したときに出る画像（合成データのフィット例）
+const SHARE_IMAGE = { url: `${SITE}img/fit_one.png`, width: '1080', height: '552' }
+
+/** 検索エンジンに「これは Python のソフトウェア」と伝える情報（schema.org）。トップページにだけ入れる */
+function softwareJsonLd(description: string, lang: 'ja' | 'en'): HeadConfig {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': ['SoftwareApplication', 'SoftwareSourceCode'],
+    '@id': `${SITE}#software`,
+    name: 'EMPeaks-XRD',
+    description,
+    url: pageUrl(lang === 'en' ? 'en/index.md' : 'index.md'),
+    image: SHARE_IMAGE.url,
+    applicationCategory: 'ScientificApplication',
+    operatingSystem: 'Windows, macOS, Linux',
+    programmingLanguage: 'Python',
+    runtimePlatform: 'Python 3.11+',
+    codeRepository: REPO,
+    downloadUrl: `${REPO}/releases`,
+    license: 'https://spdx.org/licenses/BSD-3-Clause.html',
+    isAccessibleForFree: true,
+    keywords: 'EMPeaks, XRD, X-ray diffraction, crystallinity, peak fitting, pseudo-Voigt, EM algorithm',
+    maintainer: { '@type': 'Person', name: 'matumot', url: 'https://github.com/matumot' },
+    // 非公式フォークなので、元のソフトウェアと作者を示す
+    isBasedOn: {
+      '@type': 'SoftwareSourceCode',
+      name: 'EMPeaks',
+      codeRepository: 'https://github.com/yasunobu-ando/EMPeaks',
+      author: { '@type': 'Person', name: 'Yasunobu Ando' },
+    },
+  }
+  // "<" を残すと </script> で途切れるおそれがある
+  return ['script', { type: 'application/ld+json' }, JSON.stringify(data).replace(/</g, '\\u003c')]
+}
+
 function sidebarJa(): DefaultTheme.SidebarItem[] {
   return [
     {
@@ -114,16 +149,31 @@ export default defineConfig({
   lastUpdated: true,
   head: verificationTags,
   sitemap: { hostname: SITE },
-  // 正規の URL と、日本語版・英語版の対応（同じファイル名で対になっている）を示す
-  transformHead({ pageData }) {
+  // 正規の URL、日本語版・英語版の対応（同じファイル名で対になっている）、共有用の情報を示す
+  transformHead({ pageData, title, description }) {
     if (pageData.isNotFound) return []
     const ja = pageData.relativePath.replace(/^en\//, '')
+    const isEn = pageData.relativePath.startsWith('en/')
     const link = (attrs: Record<string, string>): HeadConfig => ['link', attrs]
+    const og = (property: string, content: string): HeadConfig => ['meta', { property: `og:${property}`, content }]
     return [
       link({ rel: 'canonical', href: pageUrl(pageData.relativePath) }),
       link({ rel: 'alternate', hreflang: 'ja', href: pageUrl(ja) }),
       link({ rel: 'alternate', hreflang: 'en', href: pageUrl(`en/${ja}`) }),
       link({ rel: 'alternate', hreflang: 'x-default', href: pageUrl(`en/${ja}`) }),
+      og('type', ja === 'index.md' ? 'website' : 'article'),
+      og('site_name', 'EMPeaks-XRD'),
+      og('title', title),
+      og('description', description),
+      og('url', pageUrl(pageData.relativePath)),
+      og('locale', isEn ? 'en_US' : 'ja_JP'),
+      og('locale:alternate', isEn ? 'ja_JP' : 'en_US'),
+      og('image', SHARE_IMAGE.url),
+      og('image:width', SHARE_IMAGE.width),
+      og('image:height', SHARE_IMAGE.height),
+      og('image:alt', isEn ? 'Example XRD fit (synthetic data)' : 'XRD フィットの例（合成データ）'),
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+      ...(ja === 'index.md' ? [softwareJsonLd(description, isEn ? 'en' : 'ja')] : []),
     ]
   },
   markdown: {
